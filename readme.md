@@ -16,7 +16,7 @@ The solution is built with a production-ready mindset, featuring automated data 
 3. **Storage:** Storing structured tables (Star Schema: `Fact_Energy_Hourly`, `Dim_Date`) in a **Microsoft SQL Server** database.
 4. **Feature Engineering:** Creating autoregressive lags (24h, 168h), 24h rolling means, holiday flags (`holidays` library), and cyclical trigonometric time encoding (Sin/Cos).
 5. **Modeling:** Expanding-Window Cross-Validation applied to tree-based models (XGBoost, Random Forest), deep learning (LSTM), and linear baselines.
-6. **Reporting:** Predictions are pushed back to SQL, feeding an interactive **Power BI** management dashboard.
+
 
 ---
 
