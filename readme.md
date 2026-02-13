@@ -1,11 +1,11 @@
 # Poland Energy Demand Forecasting Pipeline
 
-
-
 ## Project Overview
 This project presents an end-to-end Machine Learning pipeline designed to forecast hourly electricity demand (MW) in Poland (National Power System). 
 
-By leveraging historical load data, calendar events, and meteorological metrics, the champion **XGBoost model achieved a Mean Absolute Percentage Error (MAPE) of just  2,31% and RMSE = 592,52**. This performance closely trails the highly confidential, official forecasts provided by the transmission system operator (MAPE = 2.21% and RMSE = 543,12), demonstrating the immense power of robust Feature Engineering.
+By leveraging historical load data, calendar events, and meteorological metrics, the champion **XGBoost model achieved a Mean Absolute Percentage Error (MAPE) of just  2.31% and RMSE = 592.52**. This performance closely trails the highly confidential, official forecasts provided by the transmission system operator (MAPE = 2.21% and RMSE = 543.12), demonstrating the immense power of robust Feature Engineering.
+
+---
 
 ## Architecture & Data Flow
 
@@ -40,12 +40,15 @@ The models were evaluated on an out-of-sample test set (2024+ data) to prevent f
 ## Feature Importance & Interpretability
 To ensure business trust, the model's decision-making was visualized using Feature Gain.
 
-
 * **`Lag_168h`**: The demand exactly one week prior is the strongest predictor, proving the grid operates on a strict 7-day loop.
 * **`IsHoliday`**: Acts as an "emergency brake". Non-working days cause a drastic reduction in power consumption.
 * **Short-term Lags**: `Lag_24h` and rolling means help the model adjust to sudden momentum shifts (e.g., unexpected weather anomalies).
 
+---
 
+## Project Structure
+
+```text
 Energy-Demand-Forecasting-PL/
 │
 ├── data/                          # Local data storage (ignored by git)
@@ -67,7 +70,7 @@ Energy-Demand-Forecasting-PL/
 ├── notebooks/
 │   └── Energy_Demand_Forecasting_Pipeline.ipynb
 │
-├── tests/            # Unit tests
+├── tests/                         # Unit tests
 │   ├── __init__.py             
 │   ├── conftest.py
 │   ├── test_energy_data.py
@@ -87,8 +90,3 @@ Energy-Demand-Forecasting-PL/
 ├── .gitignore
 ├── requirements.txt               # Python dependencies
 └── README.md                      # Project documentation
-
-
-Data Format Requirements:
-All input CSV files (load and weather data) must have timestamps in UTC+0 (Universal Time Coordinated).
-The ETL pipeline (src/etl.py) is designed to perform the conversion to Polish local time (CET/CEST) automatically, but it expects the source timezone to be UTC+0.
