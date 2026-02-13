@@ -1,0 +1,17 @@
+
+pandas==2.2.0
+numpy==1.26.3
+pathlib==1.0.1
+python-dotenv==1.0.0
+pyodbc==5.0.1
+sqlalchemy==2.0.25
+scikit-learn==1.4.0
+xgboost==2.0.3
+tensorflow==2.15.0
+statsmodels==0.14.1
+shap==0.44.0
+holidays==0.42
+pytest==8.0.0
+matplotlib==3.8.2
+seaborn==0.13.1
+jupyter==1.0.0
